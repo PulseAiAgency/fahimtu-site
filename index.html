@@ -7,6 +7,7 @@
 <meta name="description" content="Fahimtu : Fahimtu : aide et contact">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6845259557">
 <style>
   @font-face { font-family: ElMessiri; src: url('./fonts/ElMessiri-Bold.ttf') format('truetype'); font-display: swap; }
   :root { color-scheme: dark; --bg: #0E1A3A; --card: #16244F; --text: #F7EBD3; --muted: #B9B3A6; --or: #E3B04B; }
@@ -26,13 +27,22 @@
   p { margin: 0 0 10px; } p:last-child { margin-bottom: 0; }
   a { color: var(--or); overflow-wrap: anywhere; }
   footer { color: var(--muted); font-size: 14px; margin-top: 32px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .store { display: inline-block; background: var(--or); color: #0E1A3A; text-decoration: none; font-weight: 700;
+    padding: 12px 22px; border-radius: 999px; box-shadow: 0 6px 20px rgba(227,176,75,.25); }
+  .store:hover { filter: brightness(1.06); }
+  .top .store { padding: 8px 16px; font-size: 15px; }
+  .hero { background: linear-gradient(160deg, #1F3270, var(--card)); border: 1px solid rgba(227,176,75,.35);
+    border-radius: 22px; padding: 24px; margin: 0 0 24px; text-align: center; }
+  .pitch { font-size: 19px; margin: 0 0 18px; }
 </style>
 </head>
 <body>
 <main>
-<a class="brand" href="./"><img src="./apple-touch-icon.png" alt="">Fahimtu</a>
+<div class="top"><a class="brand" href="./"><img src="./apple-touch-icon.png" alt="">Fahimtu</a></div>
 <h1>Fahimtu : aide et contact</h1>
 <nav><a href="https://pulseaiagency.github.io/fahimtu-site/" aria-current="page">Support</a><a href="https://pulseaiagency.github.io/fahimtu-site/confidentialite/">Confidentialité</a><a href="https://pulseaiagency.github.io/fahimtu-site/cgu/">Conditions</a><a href="https://pulseaiagency.github.io/fahimtu-site/mentions-legales/">Mentions légales</a></nav>
+<div class="hero"><p class="pitch">Comprends ce que tu récites dans ta prière, mot à mot : Al‑Fatiha, les formules et les sourates courtes.</p><a class="store" href="https://apps.apple.com/app/id6845259557">Télécharger sur l'App Store</a></div>
 <section><h2>C’est quoi ?</h2><p>Fahimtu t’aide à comprendre ce que tu dis dans ta prière : Al-Fatiha, les formules de la prière et les sourates courtes, mot par mot, en quelques minutes par jour.</p></section>
 <section><h2>Besoin d’aide ?</h2><p>Écris-nous : <a href="mailto:contact.pulsaiagency@gmail.com">contact.pulsaiagency@gmail.com</a>. Une erreur dans un mot, une traduction ou un horaire ? Dis-le-nous, nous corrigeons.</p></section>
 <section><h2>Gérer ou résilier ton abonnement</h2><p>Dans l’app : Compte → Fahimtu Pro. Ou sur iPhone : Réglages → ton nom → Abonnements. La résiliation doit être faite au plus tard 24 h avant la fin de la période en cours.</p></section>
