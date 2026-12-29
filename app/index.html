@@ -17,6 +17,11 @@
     var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/.test(ua);
     var ios = "https://apps.apple.com/app/id6845259557", play = "";
+    // Les navigateurs intégrés (TikTok, Instagram, Facebook) bloquent l'App Store :
+    // on n'y redirige pas, on explique comment ouvrir la page dans le vrai navigateur.
+    var inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(ua);
+    document.documentElement.className = inApp ? 'inapp' + (android ? ' android' : '') : '';
+    if (inApp) return;
     if (apple && ios) location.replace(ios);
     else if (android && play) location.replace(play);
   })();
@@ -33,18 +38,41 @@
   .btn { display: block; background: #E3B04B; color: #0E1A3A; text-decoration: none; font-weight: 700; padding: 15px 22px;
     border-radius: 999px; margin: 0 0 12px; box-shadow: 0 6px 20px rgba(227,176,75,.25); }
   .soon { color: #B9B3A6; font-size: 15px; }
+  .tip { display: none; position: fixed; top: 10px; right: 10px; left: 10px; background: #F7EBD3; color: #0E1A3A;
+    border-radius: 16px; padding: 14px 16px; text-align: left; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .tip b { color: #8A5A12; }
+  .tip .arrow { position: absolute; top: -9px; right: 14px; font-size: 22px; color: #F7EBD3; line-height: 1; }
+  .inapp .tip { display: block; }
+  .inapp main { padding-top: 150px; }
+  .android .ios-only { display: none; }
+  .copy { background: none; border: 1px solid rgba(227,176,75,.6); color: #E3B04B; font: inherit; font-weight: 600;
+    padding: 12px 20px; border-radius: 999px; margin: 0 0 12px; display: none; width: 100%; }
+  .inapp .copy { display: block; }
   [data-en] { display: none; }
   html[lang=en] [data-fr] { display: none; } html[lang=en] [data-en] { display: revert; }
 </style>
 </head>
 <body>
+<div class="tip" role="note"><span class="arrow">▲</span>
+<span data-fr>Pour ouvrir l’App Store, touche <b>•••</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span>
+<span data-en>To open the App Store, tap <b>•••</b> at the top right, then <b>“Open in browser”</b>.</span>
+</div>
 <main>
 <img src="../apple-touch-icon.png" alt="Fahimtu">
 <h1>Fahimtu</h1>
 <p><span data-fr>Comprends ta prière, mot par mot.</span><span data-en>Understand your prayer, word by word.</span></p>
 <a class="btn" href="https://apps.apple.com/app/id6845259557"><span data-fr>Télécharger sur l’App Store</span><span data-en>Download on the App Store</span></a>
+<button class="copy" type="button" id="copy"><span data-fr>Copier le lien, puis le coller dans Safari</span><span data-en>Copy the link, then paste it in Safari</span></button>
 <p class="soon"><span data-fr>Sur iPhone et iPad. Bientôt sur Android.</span><span data-en>On iPhone and iPad. Coming soon to Android.</span></p>
 </main>
-<script>if (!/^fr/i.test(navigator.language || '')) document.documentElement.lang = 'en';</script>
+<script>
+  if (!/^fr/i.test(navigator.language || '')) document.documentElement.lang = 'en';
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, url = location.href.split('#')[0];
+    var done = function () { b.textContent = document.documentElement.lang === 'en' ? 'Copied ✓ Now paste it in Safari' : 'Copié ✓ Colle-le dans Safari'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('', url); });
+    else prompt('', url);
+  });
+</script>
 </body>
 </html>
