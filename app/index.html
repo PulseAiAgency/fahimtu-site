@@ -11,21 +11,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-itunes-app" content="app-id=6845259557">
-<script>
-  (function () {
-    var ua = navigator.userAgent || '';
-    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    var android = /Android/.test(ua);
-    var ios = "https://apps.apple.com/app/id6845259557", play = "";
-    // Les navigateurs intégrés (TikTok, Instagram, Facebook) bloquent l'App Store :
-    // on n'y redirige pas, on explique comment ouvrir la page dans le vrai navigateur.
-    var inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(ua);
-    document.documentElement.className = inApp ? 'inapp' + (android ? ' android' : '') : '';
-    if (inApp) return;
-    if (apple && ios) location.replace(ios);
-    else if (android && play) location.replace(play);
-  })();
-</script>
+
 <style>
   @font-face { font-family: ElMessiri; src: url('../fonts/ElMessiri-Bold.ttf') format('truetype'); font-display: swap; }
   :root { color-scheme: dark; }
@@ -67,6 +53,22 @@
 </main>
 <script>
   if (!/^fr/i.test(navigator.language || '')) document.documentElement.lang = 'en';
+  (function () {
+    var ua = navigator.userAgent || '', root = document.documentElement;
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var ios = "https://apps.apple.com/app/id6845259557", play = "";
+    var target = apple ? ios : android ? play : '';
+    if (android) root.classList.add('android');
+    // Les navigateurs intégrés (TikTok, Instagram, Facebook) bloquent l'App Store :
+    // on n'y redirige pas et on explique comment ouvrir la page dans le vrai navigateur.
+    var inApp = /BytedanceWebview|musical_ly|TikTok|Bytedance|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+    if (inApp) { root.classList.add('inapp'); return; }
+    if (!target) return;
+    // La page s'affiche d'abord ; si la boutique ne s'ouvre pas (navigateur qui bloque), l'aide apparaît.
+    setTimeout(function () { location.href = target; }, 250);
+    setTimeout(function () { if (document.visibilityState === 'visible') root.classList.add('inapp'); }, 1800);
+  })();
   document.getElementById('copy').addEventListener('click', function () {
     var b = this, url = location.href.split('#')[0];
     var done = function () { b.textContent = document.documentElement.lang === 'en' ? 'Copied ✓ Now paste it in Safari' : 'Copié ✓ Colle-le dans Safari'; };
