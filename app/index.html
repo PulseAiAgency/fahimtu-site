@@ -24,31 +24,36 @@
   .btn { display: block; background: #E3B04B; color: #0E1A3A; text-decoration: none; font-weight: 700; padding: 15px 22px;
     border-radius: 999px; margin: 0 0 12px; box-shadow: 0 6px 20px rgba(227,176,75,.25); }
   .soon { color: #B9B3A6; font-size: 15px; }
-  .tip { display: none; position: fixed; top: 10px; right: 10px; left: 10px; background: #F7EBD3; color: #0E1A3A;
-    border-radius: 16px; padding: 14px 16px; text-align: left; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
-  .tip b { color: #8A5A12; }
-  .tip .arrow { position: absolute; top: -9px; right: 14px; font-size: 22px; color: #F7EBD3; line-height: 1; }
+  .guide { display: none; }
+  .inapp .guide { display: block; }
+  .inapp .btn, .inapp .soon { display: none; }
+  .tip { position: fixed; top: 10px; right: 10px; left: 10px; background: #F7EBD3; color: #0E1A3A; border-radius: 18px;
+    padding: 16px 18px; text-align: left; font-size: 18px; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    animation: nudge 1.4s ease-in-out infinite; }
   .inapp .tip { display: block; }
-  .inapp main { padding-top: 150px; }
-  .android .ios-only { display: none; }
-  .copy { background: none; border: 1px solid rgba(227,176,75,.6); color: #E3B04B; font: inherit; font-weight: 600;
-    padding: 12px 20px; border-radius: 999px; margin: 0 0 12px; display: none; width: 100%; }
-  .inapp .copy { display: block; }
+  .tip b { color: #8A5A12; }
+  .pointer { position: absolute; top: -14px; right: 16px; font-size: 24px; color: #F7EBD3; line-height: 1; }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .inapp main { padding-top: 140px; }
+  .dots { display: inline-block; background: #0E1A3A; color: #F7EBD3; border-radius: 8px; padding: 0 8px; font-weight: 900; letter-spacing: 2px; }
+  .copy { background: none; border: none; color: #B9B3A6; font: inherit; font-size: 15px; text-decoration: underline; padding: 6px; }
   [data-en] { display: none; }
   html[lang=en] [data-fr] { display: none; } html[lang=en] [data-en] { display: revert; }
 </style>
 </head>
 <body>
-<div class="tip" role="note"><span class="arrow">▲</span>
-<span data-fr>Pour ouvrir l’App Store, touche <b>•••</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</span>
-<span data-en>To open the App Store, tap <b>•••</b> at the top right, then <b>“Open in browser”</b>.</span>
+<div class="tip guide" role="note"><span class="pointer">▲</span>
+<span data-fr>Touche <span class="dots">•••</span> ici en haut à droite, puis <b>« Ouvrir dans le navigateur »</b> pour télécharger Fahimtu.</span>
+<span data-en>Tap <span class="dots">•••</span> here at the top right, then <b>“Open in browser”</b> to download Fahimtu.</span>
 </div>
 <main>
 <img src="../apple-touch-icon.png" alt="Fahimtu">
 <h1>Fahimtu</h1>
 <p><span data-fr>Comprends ta prière, mot par mot.</span><span data-en>Understand your prayer, word by word.</span></p>
 <a class="btn" href="https://apps.apple.com/app/id6845259557"><span data-fr>Télécharger sur l’App Store</span><span data-en>Download on the App Store</span></a>
-<button class="copy" type="button" id="copy"><span data-fr>Copier le lien, puis le coller dans Safari</span><span data-en>Copy the link, then paste it in Safari</span></button>
+<div class="guide">
+<button class="copy" type="button" id="copy"><span data-fr>Ça ne marche pas ? Copier le lien pour Safari</span><span data-en>Not working? Copy the link for Safari</span></button>
+</div>
 <p class="soon"><span data-fr>Sur iPhone et iPad. Bientôt sur Android.</span><span data-en>On iPhone and iPad. Coming soon to Android.</span></p>
 </main>
 <script>
