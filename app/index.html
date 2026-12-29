@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahimtu · Comprends ta prière, mot par mot</title>
+<meta name="description" content="Fahimtu t'apprend à comprendre ta prière, mot par mot : Al-Fatiha, les formules de la prière et les sourates courtes.">
+<meta property="og:title" content="Fahimtu · Comprends ta prière, mot par mot">
+<meta property="og:description" content="Al-Fatiha, les formules de la prière et les sourates courtes, mot par mot.">
+<meta property="og:image" content="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6845259557">
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var ios = "https://apps.apple.com/app/id6845259557", play = "";
+    if (apple && ios) location.replace(ios);
+    else if (android && play) location.replace(play);
+  })();
+</script>
+<style>
+  @font-face { font-family: ElMessiri; src: url('../fonts/ElMessiri-Bold.ttf') format('truetype'); font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0E1A3A;
+    color: #F7EBD3; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: center; }
+  main { max-width: 420px; padding: 32px 20px; }
+  img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-family: ElMessiri, Georgia, serif; color: #E3B04B; font-size: 40px; margin: 16px 0 4px; }
+  p { margin: 0 0 22px; color: #D9D1C1; }
+  .btn { display: block; background: #E3B04B; color: #0E1A3A; text-decoration: none; font-weight: 700; padding: 15px 22px;
+    border-radius: 999px; margin: 0 0 12px; box-shadow: 0 6px 20px rgba(227,176,75,.25); }
+  .soon { color: #B9B3A6; font-size: 15px; }
+  [data-en] { display: none; }
+  html[lang=en] [data-fr] { display: none; } html[lang=en] [data-en] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+<img src="../apple-touch-icon.png" alt="Fahimtu">
+<h1>Fahimtu</h1>
+<p><span data-fr>Comprends ta prière, mot par mot.</span><span data-en>Understand your prayer, word by word.</span></p>
+<a class="btn" href="https://apps.apple.com/app/id6845259557"><span data-fr>Télécharger sur l’App Store</span><span data-en>Download on the App Store</span></a>
+<p class="soon"><span data-fr>Sur iPhone et iPad. Bientôt sur Android.</span><span data-en>On iPhone and iPad. Coming soon to Android.</span></p>
+</main>
+<script>if (!/^fr/i.test(navigator.language || '')) document.documentElement.lang = 'en';</script>
+</body>
+</html>
